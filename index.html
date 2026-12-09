@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Thesis Mart — academic support for theses, synopses, research papers, presentations, assignments, reports and projects." />
+  <title>Thesis Mart | Your Academic Partner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:#f7f3e9; --paper:#fffdf7; --green:#183d2d; --green2:#24533d;
+      --gold:#d6b34e; --ink:#1d2822; --muted:#68736b; --line:#e7e0cf;
+      --shadow:0 18px 50px rgba(28,49,36,.10);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1140px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--green);color:#f8f4e8;font-size:13px;padding:9px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:20;background:rgba(247,243,233,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(24,61,45,.09)}
+    .nav{height:78px;display:flex;align-items:center;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:21px;color:var(--green);letter-spacing:-.5px}
+    .brand-mark{width:42px;height:42px;border-radius:13px;background:var(--green);color:var(--gold);display:grid;place-items:center;font-family:"Playfair Display",serif;font-size:23px}
+    .brand small{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:-4px}
+    .navlinks{display:flex;align-items:center;gap:29px;font-size:14px;font-weight:600;color:#46554b}
+    .navlinks a:hover{color:var(--green2)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:14px 22px;font-weight:700;font-size:14px;cursor:pointer;transition:.2s}
+    .btn-primary{background:var(--green);color:white;box-shadow:0 8px 20px rgba(24,61,45,.18)}
+    .btn-primary:hover{background:var(--green2);transform:translateY(-2px)}
+    .btn-gold{background:var(--gold);color:#1c2b21}
+    .btn-gold:hover{filter:brightness(1.05);transform:translateY(-2px)}
+    .menu-btn{display:none;background:none;border:0;color:var(--green);font-size:27px;cursor:pointer}
+    .hero{padding:76px 0 70px;overflow:hidden;position:relative}
+    .hero:before{content:"";position:absolute;width:500px;height:500px;border-radius:50%;background:rgba(214,179,78,.12);right:-210px;top:-230px}
+    .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:55px;position:relative}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green2);font-size:12px;font-weight:700;letter-spacing:1.7px;text-transform:uppercase;background:#e9eddf;padding:9px 14px;border-radius:999px}
+    .eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold)}
+    h1,h2,h3{font-family:"Playfair Display",serif;line-height:1.12;margin:0}
+    h1{font-size:clamp(44px,6vw,70px);letter-spacing:-2px;color:var(--green);margin:22px 0}
+    h1 span{color:#b28c2c}
+    .hero-copy{max-width:560px;color:#5d695f;font-size:17px;margin:0 0 28px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .hero-note{display:flex;align-items:center;gap:10px;margin-top:28px;color:var(--muted);font-size:13px}
+    .hero-note strong{color:var(--green)}
+    .hero-art{min-height:430px;position:relative;display:grid;place-items:center}
+    .art-card{width:min(100%,440px);background:var(--paper);border:1px solid #eee5d0;border-radius:28px;padding:30px;box-shadow:var(--shadow);transform:rotate(2deg);position:relative}
+    .art-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+    .art-top span{font-size:11px;letter-spacing:1.8px;color:var(--muted);font-weight:700;text-transform:uppercase}
+    .cap{font-size:58px;line-height:1}
+    .art-title{font-family:"Playfair Display",serif;font-size:31px;color:var(--green);margin-bottom:8px}
+    .art-sub{font-size:13px;color:var(--muted);margin-bottom:22px}
+    .mini-list{display:grid;gap:11px}
+    .mini-row{display:flex;align-items:center;gap:12px;background:#f2efdf;border-radius:12px;padding:11px 13px;font-weight:600;font-size:13px}
+    .mini-icon{width:28px;height:28px;border-radius:9px;background:var(--green);color:#fff;display:grid;place-items:center;font-size:14px}
+    .floating{position:absolute;background:var(--gold);color:#273329;border-radius:14px;padding:13px 17px;font-weight:700;font-size:13px;box-shadow:var(--shadow)}
+    .float-one{top:12px;right:-8px;transform:rotate(5deg)}
+    .float-two{bottom:16px;left:-25px;background:var(--green);color:white;transform:rotate(-5deg)}
+    .section{padding:82px 0}
+    .section-head{text-align:center;max-width:670px;margin:0 auto 42px}
+    .kicker{color:#a07c24;font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:12px}
+    h2{font-size:clamp(32px,4vw,46px);color:var(--green);letter-spacing:-.8px}
+    .section-head p{color:var(--muted);margin:14px auto 0;max-width:570px}
+    .services{background:var(--paper)}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .service-card{padding:26px 24px;border:1px solid var(--line);border-radius:19px;background:#fffefa;transition:.25s}
+    .service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d9c98e}
+    .service-icon{width:48px;height:48px;border-radius:15px;background:#eaf0e7;color:var(--green);display:grid;place-items:center;font-size:23px;margin-bottom:18px}
+    .service-card h3{font-size:21px;color:var(--green);margin-bottom:9px}
+    .service-card p{font-size:13px;color:var(--muted);margin:0}
+    .why-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+    .why-panel{background:var(--green);color:white;border-radius:26px;padding:37px;position:relative;overflow:hidden}
+    .why-panel:after{content:"✦";position:absolute;right:22px;bottom:-32px;font-size:150px;color:rgba(255,255,255,.06)}
+    .why-panel h2{color:white;font-size:37px;margin-bottom:15px}
+    .why-panel p{color:#d4dfd5;margin:0}
+    .why-list{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .why-item{display:flex;gap:13px;align-items:flex-start}
+    .check{flex:0 0 28px;height:28px;border-radius:50%;background:#e7eddf;color:var(--green);display:grid;place-items:center;font-weight:800}
+    .why-item h3{font-family:"DM Sans",sans-serif;font-size:15px;color:var(--green);margin:2px 0 5px}
+    .why-item p{font-size:12px;color:var(--muted);margin:0}
+    .about{background:#edeedf}
+    .about-inner{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
+    .about-quote{font-family:"Playfair Display",serif;font-size:28px;color:var(--green);line-height:1.35;border-left:4px solid var(--gold);padding-left:22px}
+    .about-copy p{color:var(--muted);margin:0 0 15px}
+    .contact{background:var(--green);color:white;position:relative;overflow:hidden}
+    .contact:before{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(255,255,255,.1);border-radius:50%;right:-110px;top:-220px}
+    .contact-grid{display:grid;grid-template-columns:1fr .8fr;gap:45px;align-items:center;position:relative}
+    .contact h2{color:white;font-size:clamp(34px,4vw,48px)}
+    .contact p{color:#d5dfd5;max-width:520px}
+    .phone{font-size:clamp(26px,4vw,38px);font-weight:700;letter-spacing:1px;color:var(--gold);display:block;margin:18px 0 24px}
+    .contact-card{background:#f7f3e9;color:var(--ink);border-radius:22px;padding:27px}
+    .contact-card h3{font-size:23px;color:var(--green);margin-bottom:8px}
+    .contact-card p{font-size:13px;color:var(--muted);margin:0 0 17px}
+    .field{width:100%;border:1px solid #ddd7c8;background:white;border-radius:11px;padding:13px 14px;font:inherit;font-size:14px;margin-bottom:11px;outline:none}
+    .field:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(36,83,61,.1)}
+    textarea.field{min-height:90px;resize:vertical}
+    .contact-card .btn{width:100%}
+    footer{background:#102d20;color:#d7e0d7;padding:26px 0;font-size:12px}
+    footer .container{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+    footer strong{color:var(--gold)}
+    .wa-float{position:fixed;right:22px;bottom:22px;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20b968;color:white;font-size:27px;box-shadow:0 8px 25px rgba(0,0,0,.22);transition:.2s}
+    .wa-float:hover{transform:scale(1.07)}
+    @media(max-width:850px){
+      .navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:var(--cream);padding:20px;flex-direction:column;gap:18px;border-bottom:1px solid var(--line)}
+      .navlinks.open{display:flex}.menu-btn{display:block}.nav>.btn{display:none}
+      .hero-grid,.why-grid,.about-inner,.contact-grid{grid-template-columns:1fr}
+      .hero{padding-top:55px}.hero-art{min-height:390px}.why-grid,.about-inner{gap:32px}
+      .service-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{gap:28px}
+    }
+    @media(max-width:560px){
+      .container{width:min(100% - 30px,1140px)}
+      .topbar .container{justify-content:center;text-align:center}
+      .nav{height:68px}.navlinks{top:68px}
+      .brand{font-size:19px}.brand-mark{width:38px;height:38px}
+      h1{font-size:45px}
+      .hero{padding:44px 0 55px}.hero-art{min-height:350px}
+      .art-card{padding:22px}.art-title{font-size:26px}.cap{font-size:48px}
+      .float-one{right:0}.float-two{left:-5px}
+      .section{padding:62px 0}.service-grid{grid-template-columns:1fr}
+      .why-list{grid-template-columns:1fr;gap:18px}
+      .why-panel{padding:28px}
+      .contact-card{padding:21px}
+      .hero-actions .btn{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <span>✦ Your Academic Partner</span>
+      <span>Need help with an academic project? Connect with Thesis Mart.</span>
+    </div>
+  </div>
+  <header>
+    <nav class="container nav">
+      <a class="brand" href="#home" aria-label="Thesis Mart home">
+        <span class="brand-mark">T</span><span>Thesis Mart<small>YOUR ACADEMIC PARTNER</small></span>
+      </a>
+      <div class="navlinks" id="navlinks">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#why-us">Why Choose Us</a><a href="#contact">Contact</a>
+      </div>
+      <a class="btn btn-primary" href="#contact">Place an Enquiry ↗</a>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">For scholars & students</span>
+          <h1>Dear Scholars,<br><span>your ideas</span><br>deserve support.</h1>
+          <p class="hero-copy">Struggling with deadlines? Thesis Mart is here to support your academic journey with thesis and synopsis guidance, research support, presentations, assignments, reports and projects.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#services">Explore Our Services →</a>
+            <a class="btn btn-gold" href="https://wa.me/918560833152" target="_blank" rel="noopener">WhatsApp Us</a>
+          </div>
+          <div class="hero-note"><strong>✓</strong> Affordable prices <span>·</span> On-time delivery <span>·</span> Confidential service</div>
+        </div>
+        <div class="hero-art" aria-label="Academic books and graduation cap illustration">
+          <div class="floating float-one">THESIS • RESEARCH • PROJECTS</div>
+          <div class="art-card">
+            <div class="art-top"><span>Thesis Mart / Academic support</span><span class="cap">🎓</span></div>
+            <div class="art-title">Make progress<br>with confidence.</div>
+            <div class="art-sub">A helping hand for your academic goals.</div>
+            <div class="mini-list">
+              <div class="mini-row"><span class="mini-icon">▤</span> Thesis & Synopsis</div>
+              <div class="mini-row"><span class="mini-icon">⌕</span> Research Papers</div>
+              <div class="mini-row"><span class="mini-icon">▣</span> Presentations (PPT)</div>
+              <div class="mini-row"><span class="mini-icon">✎</span> Assignments & Reports</div>
+            </div>
+          </div>
+          <div class="floating float-two">Your Academic Partner ✦</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">What we can help with</div>
+          <h2>Our Academic Services</h2>
+          <p>Explore the services listed by Thesis Mart. Share your requirement with us to discuss the scope and timeline.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><div class="service-icon">▤</div><h3>Thesis & Synopsis</h3><p>Academic guidance and support for thesis and synopsis requirements.</p></article>
+          <article class="service-card"><div class="service-icon">⌕</div><h3>Research Papers</h3><p>Support related to Scopus-indexed and IEEE research paper requirements.</p></article>
+          <article class="service-card"><div class="service-icon">▣</div><h3>Presentations (PPT)</h3><p>Presentation planning and slide-design support for academic topics.</p></article>
+          <article class="service-card"><div class="service-icon">✎</div><h3>Assignments</h3><p>Academic assignment support to help you organise and understand your work.</p></article>
+          <article class="service-card"><div class="service-icon">▥</div><h3>Reports</h3><p>Help with structuring, formatting and preparing academic reports.</p></article>
+          <article class="service-card"><div class="service-icon">⚙</div><h3>Projects</h3><p>Project-related academic guidance and support for your requirements.</p></article>
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:13px;margin:25px 0 0">Need something else? <a href="#contact" style="color:var(--green);font-weight:700;text-decoration:underline">Ask us about other academic services.</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="why-us">
+      <div class="container why-grid">
+        <div class="why-panel">
+          <div class="kicker" style="color:var(--gold)">The Thesis Mart promise</div>
+          <h2>Support that keeps your goals in focus.</h2>
+          <p>We understand that every academic requirement comes with its own expectations and deadlines. Connect with us to discuss the right support for your needs.</p>
+        </div>
+        <div class="why-list">
+          <div class="why-item"><span class="check">✓</span><div><h3>Affordable Prices</h3><p>Discuss a suitable option for your requirements.</p></div></div>
+          <div class="why-item"><span class="check">✓</span><div><h3>On-Time Delivery</h3><p>Timelines can be discussed before confirming a request.</p></div></div>
+          <div class="why-item"><span class="check">✓</span><div><h3>Original Work</h3><p>Work is presented with originality in mind.</p></div></div>
+          <div class="why-item"><span class="check">✓</span><div><h3>Plagiarism Free</h3><p>Ask about originality checks and available reports.</p></div></div>
+          <div class="why-item"><span class="check">✓</span><div><h3>Professional Quality</h3><p>Clear communication around your academic requirements.</p></div></div>
+          <div class="why-item"><span class="check">✓</span><div><h3>Confidential Service</h3><p>Your enquiry is handled with discretion.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section about" id="about">
+      <div class="container about-inner">
+        <div>
+          <div class="kicker">A little about us</div>
+          <h2>Meet Thesis Mart</h2>
+          <p style="color:var(--muted);margin-top:17px">Thesis Mart is positioned as your academic partner, offering a range of support services for scholars and students. Whether you need help understanding a requirement, organising a report or preparing a presentation, start by telling us what you are working on.</p>
+          <a class="btn btn-primary" href="#contact" style="margin-top:10px">Talk to Our Team →</a>
+        </div>
+        <div class="about-quote">“Every academic goal starts with a clear plan and the right support.”</div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="container contact-grid">
+        <div>
+          <div class="kicker" style="color:var(--gold)">Let's get started</div>
+          <h2>Have an academic requirement?</h2>
+          <p>Tell us what you need help with. Contact Thesis Mart on WhatsApp to discuss your requirement, pricing and expected timeline.</p>
+          <a class="phone" href="tel:+918560833152">85608 33152</a>
+          <a class="btn btn-gold" href="https://wa.me/918560833152" target="_blank" rel="noopener">☏ Chat on WhatsApp</a>
+        </div>
+        <form class="contact-card" id="enquiryForm">
+          <h3>Send an Enquiry</h3>
+          <p>Fill in the details and continue the conversation on WhatsApp.</p>
+          <input class="field" id="name" type="text" placeholder="Your name" required />
+          <select class="field" id="service" required>
+            <option value="">Select a service</option>
+            <option>Thesis & Synopsis</option><option>Scopus Indexed & IEEE Research Papers</option>
+            <option>Presentations (PPT)</option><option>Assignments</option><option>Reports</option><option>Projects</option><option>Other Academic Work</option>
+          </select>
+          <textarea class="field" id="message" placeholder="Briefly describe your requirement..." required></textarea>
+          <button class="btn btn-primary" type="submit">Continue on WhatsApp ↗</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span>© <span id="year"></span> <strong>Thesis Mart</strong>. Your Academic Partner.</span>
+      <span>Academic support · Research · Presentations · Projects</span>
+    </div>
+  </footer>
+  <a class="wa-float" href="https://wa.me/918560833152" target="_blank" rel="noopener" aria-label="Chat with Thesis Mart on WhatsApp">☏</a>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navlinks = document.getElementById('navlinks');
+    menuBtn.addEventListener('click', () => navlinks.classList.toggle('open'));
+    navlinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navlinks.classList.remove('open')));
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('enquiryForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const service = document.getElementById('service').value;
+      const message = document.getElementById('message').value.trim();
+      const text = `Hello Thesis Mart!%0AName: ${encodeURIComponent(name)}%0AService: ${encodeURIComponent(service)}%0ARequirement: ${encodeURIComponent(message)}`;
+      window.open(`https://wa.me/918560833152?text=${text}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
