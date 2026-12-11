@@ -65,6 +65,19 @@
     h2{font-size:clamp(32px,4vw,46px);color:var(--green);letter-spacing:-.8px}
     .section-head p{color:var(--muted);margin:14px auto 0;max-width:570px}
     .services{background:var(--paper)}
+    .svc-panel{background:var(--green);border-radius:30px;padding:52px;position:relative;overflow:hidden}
+    .svc-panel:before{content:"";position:absolute;width:380px;height:380px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-120px;top:-200px}
+    .svc-panel .section-head,.svc-panel .service-grid{position:relative}
+    .svc-panel .kicker{color:var(--gold)}
+    .svc-panel h2{color:#fff}
+    .svc-panel .section-head p{color:#d4dfd5}
+    .svc-panel .service-card{background:#fff;border:0;border-bottom:4px solid var(--gold);border-radius:18px}
+    .svc-panel .service-card:hover{box-shadow:0 14px 34px rgba(0,0,0,.25)}
+    .svc-top{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+    .svc-top .service-icon{flex:0 0 48px;margin:0}
+    .svc-top h3{margin:0;line-height:1.2}
+    .svc-note{text-align:center;color:#d4dfd5;font-size:13px;margin:28px 0 0;position:relative}
+    .svc-note a{color:var(--gold);font-weight:700;text-decoration:underline}
     .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
     .service-card{padding:26px 24px;border:1px solid var(--line);border-radius:19px;background:#fffefa;transition:.25s}
     .service-card:hover{transform:translateY(-5px);box-shadow:var(--shadow);border-color:#d9c98e}
@@ -110,6 +123,7 @@
       .hero{padding-top:55px}.hero-art{min-height:390px}.why-grid,.about-inner{gap:32px}
       .service-grid{grid-template-columns:repeat(2,1fr)}
       .contact-grid{gap:28px}
+      .svc-panel{padding:36px 22px}
     }
     @media(max-width:560px){
       .container{width:min(100% - 30px,1140px)}
@@ -124,6 +138,7 @@
       .why-list{grid-template-columns:1fr;gap:18px}
       .why-panel{padding:28px}
       .contact-card{padding:21px}
+      .svc-panel{padding:30px 16px;border-radius:24px}
       .hero-actions .btn{width:100%}
     }
   </style>
@@ -141,7 +156,7 @@
         <span class="brand-mark">T</span><span>Thesis Mart<small>YOUR ACADEMIC PARTNER</small></span>
       </a>
       <div class="navlinks" id="navlinks">
-        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#why-us">Why Choose Us</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a>
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#faculty">For Professors</a><a href="#about">About</a><a href="#why-us">Why Choose Us</a><a href="#testimonials">Reviews</a><a href="#contact">Contact</a>
       </div>
       <a class="btn btn-primary" href="#contact">Place an Enquiry ↗</a>
       <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
@@ -152,12 +167,12 @@
     <section class="hero" id="home">
       <div class="container hero-grid">
         <div>
-          <span class="eyebrow">For scholars & students</span>
+          <span class="eyebrow">For Scholars, Students & Assistant Professors</span>
           <h1>Dear Scholars,<br><span>your ideas</span><br>deserve support.</h1>
-          <p class="hero-copy">Struggling with deadlines? Thesis Mart is here to support your academic journey with thesis and synopsis guidance, research support, presentations, assignments, reports and projects.</p>
+          <p class="hero-copy">Struggling with deadlines? Thesis Mart is here to support your academic journey with thesis and synopsis guidance, Scopus / SCI / IEEE publication support for Assistant Professors, presentations, assignments, reports and projects.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#services">Explore Our Services →</a>
-            <a class="btn btn-gold" href="https://wa.me/918560833152" target="_blank" rel="noopener">WhatsApp Us</a>
+            <a class="btn btn-gold" href="https://wa.me/918569833152" target="_blank" rel="noopener">WhatsApp Us</a>
           </div>
           <div class="hero-note"><strong>✓</strong> Affordable prices <span>·</span> On-time delivery <span>·</span> Confidential service</div>
         </div>
@@ -168,7 +183,7 @@
             <div class="art-sub">A helping hand for your academic goals.</div>
             <div class="mini-list">
               <div class="mini-row"><span class="mini-icon">📚</span> Thesis & Synopsis</div>
-              <div class="mini-row"><span class="mini-icon">🔬</span> Research Papers (Journals & Conference)</div>
+              <div class="mini-row"><span class="mini-icon">🔬</span> Scopus / SCI / IEEE Publication Support</div>
               <div class="mini-row"><span class="mini-icon">📽️</span> Presentations (PPT)</div>
               <div class="mini-row"><span class="mini-icon">📝</span> Assignments & Reports</div>
             </div>
@@ -180,22 +195,57 @@
 
     <section class="section services" id="services">
       <div class="container">
+       <div class="svc-panel">
         <div class="section-head">
           <div class="kicker">What we can help with</div>
           <h2>Our Academic Services</h2>
           <p>Explore the services listed by Thesis Mart. Share your requirement with us to discuss the scope and timeline.</p>
         </div>
         <div class="service-grid">
-          <article class="service-card"><div class="service-icon">📚</div><h3>Thesis & Synopsis</h3><p>Academic guidance and support for thesis and synopsis requirements.</p></article>
-          <article class="service-card"><div class="service-icon">🔬</div><h3>Research Papers</h3><p>Support related to Scopus-indexed and IEEE research paper requirements.</p></article>
-          <article class="service-card"><div class="service-icon">📽️</div><h3>Presentations (PPT)</h3><p>Presentation planning and slide-design support for academic topics.</p></article>
-          <article class="service-card"><div class="service-icon">📝</div><h3>Assignments</h3><p>Academic assignment support to help you organise and understand your work.</p></article>
-          <article class="service-card"><div class="service-icon">📊</div><h3>Reports</h3><p>Help with structuring, formatting and preparing academic reports.</p></article>
-          <article class="service-card"><div class="service-icon">🛠️</div><h3>Projects</h3><p>Project-related academic guidance and support for your requirements.</p></article>
+          <article class="service-card"><div class="svc-top"><div class="service-icon">📚</div><h3>Thesis & Synopsis</h3></div><p>Academic guidance and support for thesis and synopsis requirements.</p></article>
+          <article class="service-card"><div class="svc-top"><div class="service-icon">🔬</div><h3>Research Papers</h3></div><p>Support related to Scopus-indexed and IEEE research paper requirements.</p></article>
+          <article class="service-card"><div class="svc-top"><div class="service-icon">📽️</div><h3>Presentations (PPT)</h3></div><p>Presentation planning and slide-design support for academic topics.</p></article>
+          <article class="service-card"><div class="svc-top"><div class="service-icon">📝</div><h3>Assignments</h3></div><p>Academic assignment support to help you organise and understand your work.</p></article>
+          <article class="service-card"><div class="svc-top"><div class="service-icon">📊</div><h3>Reports</h3></div><p>Help with structuring, formatting and preparing academic reports.</p></article>
+          <article class="service-card"><div class="svc-top"><div class="service-icon">🛠️</div><h3>Projects</h3></div><p>Project-related academic guidance and support for your requirements.</p></article>
         </div>
-        <p style="text-align:center;color:var(--muted);font-size:13px;margin:25px 0 0">Need something else? <a href="#contact" style="color:var(--green);font-weight:700;text-decoration:underline">Ask us about other academic services.</a></p>
+        <p class="svc-note">Need something else? <a href="#contact">Ask us about other academic services.</a></p>
+       </div>
       </div>
     </section>
+
+    <!-- ===== FOR ASSISTANT PROFESSORS START ===== -->
+<style>
+  .fac{background:var(--cream)}
+  .fac-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .fac-card{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:19px;padding:28px 24px;transition:.25s}
+  .fac-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+  .fac-card h3{font-size:22px;color:var(--green);margin:16px 0 10px}
+  .fac-card p{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+  .fac-card ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink)}
+  .fac-card li{margin-bottom:5px}
+  .fac-tags{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+  .fac-tags span{background:var(--green);color:var(--gold);font-size:12px;font-weight:700;letter-spacing:1px;padding:6px 13px;border-radius:999px}
+  .fac-cta{text-align:center;margin-top:30px}
+  @media(max-width:850px){.fac-grid{grid-template-columns:1fr}}
+</style>
+<section class="section fac" id="faculty">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">For Assistant Professors & Faculty</div>
+      <h2>Publication Support for Your Academic Career</h2>
+      <p>Whether it is for API score, promotion, CAS or your next research grant, Thesis Mart helps faculty members take their research from manuscript to indexed publication.</p>
+      <div class="fac-tags"><span>SCOPUS</span><span>SCI / SCIE</span><span>IEEE</span><span>WEB OF SCIENCE</span><span>UGC CARE</span></div>
+    </div>
+    <div class="fac-grid">
+      <article class="fac-card"><div class="service-icon">📑</div><h3>Scopus / SCI / IEEE Publication</h3><p>End-to-end support to prepare your research for reputed indexed journals and conferences.</p><ul><li>Manuscript writing & structuring</li><li>Journal / conference selection</li><li>Formatting as per author guidelines</li><li>Submission support</li></ul></article>
+      <article class="fac-card"><div class="service-icon">🧐</div><h3>Peer-Review Assistance</h3><p>Help with handling reviewer feedback so your paper moves smoothly towards acceptance.</p><ul><li>Point-by-point reviewer responses</li><li>Major & minor revisions</li><li>Language and technical refinement</li><li>Resubmission support</li></ul></article>
+      <article class="fac-card"><div class="service-icon">🗂️</div><h3>Indexing Support</h3><p>Guidance on choosing genuine, verified indexed journals and avoiding predatory publishers.</p><ul><li>Scopus / SCI / WoS index verification</li><li>UGC CARE list checking</li><li>Quartile & impact factor guidance</li><li>Plagiarism checks before submission</li></ul></article>
+    </div>
+    <div class="fac-cta"><a class="btn btn-primary" href="https://wa.me/918569833152?text=Hello%20Thesis%20Mart!%20I%20am%20an%20Assistant%20Professor%20and%20need%20publication%20support." target="_blank" rel="noopener">Discuss Your Publication on WhatsApp ↗</a></div>
+  </div>
+</section>
+<!-- ===== FOR ASSISTANT PROFESSORS END ===== -->
 
     <section class="section" id="why-us">
       <div class="container why-grid">
@@ -220,7 +270,7 @@
         <div>
           <div class="kicker">A little about us</div>
           <h2>Meet Thesis Mart</h2>
-          <p style="color:var(--muted);margin-top:17px">Thesis Mart is positioned as your academic partner, offering a range of support services for scholars and students. Whether you need help understanding a requirement, organising a report or preparing a presentation, start by telling us what you are working on.</p>
+          <p style="color:var(--muted);margin-top:17px">Thesis Mart is positioned as your academic partner, offering a range of support services for research scholars, students and Assistant Professors. Whether you need help understanding a requirement, organising a report or preparing a presentation, start by telling us what you are working on.</p>
           <a class="btn btn-primary" href="#contact" style="margin-top:10px">Talk to Our Team →</a>
         </div>
         <div class="about-quote">“Every academic goal starts with a clear plan and the right support.”</div>
@@ -229,7 +279,7 @@
 
     <!-- ===== WORKING STEPS START ===== -->
 <style>
-  .ws{padding:80px 0;background:var(--paper)}
+  .ws{padding:80px 0 40px;background:var(--paper)}
   .ws-head{text-align:center;margin-bottom:52px}
   .ws h2{font-size:clamp(30px,4vw,44px);color:var(--green)}
   .ws-head:after{content:"";display:block;width:70px;height:3px;background:var(--gold);margin:18px auto 0;border-radius:3px}
@@ -267,56 +317,43 @@
 
 <!-- ===== TESTIMONIALS START ===== -->
 <style>
-  .ts{background:var(--paper,#fffdf7);overflow:hidden}
-  .ts-head{text-align:center;margin-bottom:30px}
-  .ts-stage{position:relative;max-width:640px;margin:auto}
-  .ts-orbit{position:relative;height:185px}
-  .ts-rings{position:absolute;inset:0;overflow:hidden}
-  .ts-ring{position:absolute;left:50%;transform:translateX(-50%);border:1px solid rgba(24,61,45,.12);border-radius:50%;aspect-ratio:1}
-  .ts-ring.r1{width:95%;top:18px}
-  .ts-ring.r2{width:72%;top:80px}
-  .ts-av{display:grid;place-items:center;overflow:hidden;border-radius:50%;border:3px solid #fff;background:var(--green,#183d2d);color:var(--gold,#d6b34e);font-weight:700;box-shadow:0 5px 16px rgba(28,49,36,.18);padding:0}
+  .ts{background:var(--paper);overflow:hidden}
+  .section.ts{padding-top:40px}
+  .ts-head{text-align:center;margin-bottom:22px}
+  #testimonials .ts-head h2{font-size:clamp(46px,7vw,80px) !important;line-height:1.08;letter-spacing:-1.5px}
+  #testimonials .ts-head h2:after{content:"";display:block;width:80px;height:4px;background:var(--gold);border-radius:4px;margin:18px auto 0}
+  #testimonials .ts-head .kicker{display:inline-block;font-size:clamp(20px,2.4vw,28px);letter-spacing:5px;font-weight:800;color:#a07c24;margin-bottom:14px}
+  .ts-head p{font-size:16px}
+  .ts-score{display:inline-flex;align-items:center;gap:10px;margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 18px;font-size:13px;color:var(--muted)}
+  .ts-score b{color:var(--green);font-size:15px}
+  .ts-stars{color:var(--gold);letter-spacing:2px;font-size:15px}
+  .ts-rows{display:grid;gap:22px;padding:18px 0 6px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+  .ts-row{display:flex;width:max-content;gap:22px;animation:ts-scroll 70s linear infinite}
+  .ts-row.rev{animation-direction:reverse;animation-duration:80s}
+  .ts-rows:hover .ts-row{animation-play-state:paused}
+  @keyframes ts-scroll{to{transform:translateX(calc(-50% - 11px))}}
+  .ts-card{position:relative;width:360px;flex:0 0 360px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px 26px 22px;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(28,49,36,.06);transition:transform .25s,box-shadow .25s}
+  .ts-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .ts-card:before{content:"\201C";position:absolute;right:20px;top:4px;font-family:"Playfair Display",serif;font-size:84px;line-height:1;color:rgba(214,179,78,.35)}
+  .ts-card .ts-stars{margin-bottom:12px}
+  .ts-quote{margin:0 0 20px;font-size:14px;line-height:1.65;color:#4c584f;flex:1}
+  .ts-person{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px dashed var(--line)}
+  .ts-av{flex:0 0 48px;width:48px;height:48px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--green);color:var(--gold);font-weight:700;border:2px solid var(--gold)}
   .ts-av img{width:100%;height:100%;object-fit:cover}
-  .ts-sat{position:absolute;width:40px;height:40px;transform:translate(-50%,-50%);cursor:pointer;transition:transform .2s;animation:ts-float 4s ease-in-out infinite alternate}
-  .ts-sat:hover{transform:translate(-50%,-50%) scale(1.15)}
-  @keyframes ts-float{to{margin-top:-8px}}
-  .ts-card{position:relative;background:#f2efdf;border-radius:18px;padding:58px 62px 22px;text-align:center;min-height:240px}
-  .ts-main{position:absolute;top:0;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;font-size:22px;z-index:2}
-  .ts-quote{margin:0 0 14px;font-style:italic;font-size:14px;color:var(--muted,#68736b)}
-  .ts-name{display:block;color:var(--green,#183d2d);font-size:17px}
-  .ts-role{display:block;color:var(--muted,#68736b);font-size:12px}
-  .ts-arrow{position:absolute;top:185px;width:38px;height:38px;border:0;border-radius:10px;background:#fff;color:var(--green,#183d2d);box-shadow:0 4px 14px rgba(28,49,36,.15);cursor:pointer;z-index:3;font-size:17px}
-  .ts-prev{left:10px}
-  .ts-next{right:10px}
-  .ts-dots{display:flex;justify-content:center;gap:6px;margin-top:18px}
-  .ts-dots button{width:8px;height:8px;border:0;border-radius:9px;background:#c9c8b8;padding:0;cursor:pointer;transition:width .25s}
-  .ts-dots button.on{width:24px;background:var(--gold,#d6b34e)}
-  @media(max-width:560px){.ts-card{padding:52px 22px 20px}.ts-sat{width:34px;height:34px}.ts-arrow{top:166px}}
-  @media(prefers-reduced-motion:reduce){.ts-sat{animation:none}}
+  .ts-name{display:block;color:var(--green);font-size:15px;line-height:1.3}
+  .ts-role{display:block;color:var(--muted);font-size:12px;line-height:1.4}
+  @media(max-width:560px){.ts-card{width:290px;flex-basis:290px;padding:22px}.ts-row{gap:16px}.ts-rows{gap:16px}@keyframes ts-scroll{to{transform:translateX(calc(-50% - 8px))}}}
+  @media(prefers-reduced-motion:reduce){.ts-rows{overflow-x:auto;-webkit-mask-image:none;mask-image:none}.ts-row{animation:none}}
 </style>
 
 <section class="section ts" id="testimonials">
-  <div class="container">
-    <div class="ts-head">
-      <div class="kicker">Testimonials</div>
-      <h2>Success Stories from Our Scholars</h2>
-      <p style="color:var(--muted);margin:12px 0 0">What scholars and students say about Thesis Mart.</p>
-    </div>
-    <div class="ts-stage">
-      <div class="ts-orbit" id="tsOrbit">
-        <div class="ts-rings"><div class="ts-ring r1"></div><div class="ts-ring r2"></div></div>
-      </div>
-      <button type="button" class="ts-arrow ts-prev" aria-label="Previous review">←</button>
-      <button type="button" class="ts-arrow ts-next" aria-label="Next review">→</button>
-      <div class="ts-card">
-        <div class="ts-av ts-main" id="tsMain"></div>
-        <p class="ts-quote" id="tsQuote"></p>
-        <strong class="ts-name" id="tsName"></strong>
-        <span class="ts-role" id="tsRole"></span>
-        <div class="ts-dots" id="tsDots"></div>
-      </div>
-    </div>
+  <div class="ts-head container">
+    <div class="kicker">Testimonials</div>
+    <h2>Success Stories from Our Scholars</h2>
+    <p style="color:var(--muted);margin:12px 0 0">What scholars, students and professors say about Thesis Mart.</p>
+    <div class="ts-score"><span class="ts-stars">★★★★★</span><span>Trusted by <b>scholars & faculty</b> across India</span></div>
   </div>
+  <div class="ts-rows" id="tsRows"></div>
 </section>
 
 <script>
@@ -342,62 +379,35 @@
     document.querySelector('.navlinks a[href="#testimonials"]').hidden = true;
     return;
   }
-
-  const spots = [[11,110],[16,162],[42,24],[60,84],[77,56],[93,175]];
-  const $ = id => document.getElementById(id);
-  const orbit = $('tsOrbit'), dots = $('tsDots');
-  let current = 0, timer;
-
-  function fillAvatar(el, r) {
-    el.textContent = '';
-    if (r.photo) {
-      const img = document.createElement('img');
-      img.src = r.photo;
-      img.alt = r.name;
-      el.appendChild(img);
-    } else {
-      el.textContent = r.name.replace(/^Dr\. /, '').charAt(0);
-    }
+  function card(r) {
+    const el = document.createElement('article');
+    el.className = 'ts-card';
+    const stars = document.createElement('div'); stars.className = 'ts-stars'; stars.textContent = '★★★★★';
+    const q = document.createElement('p'); q.className = 'ts-quote'; q.textContent = r.quote;
+    const person = document.createElement('div'); person.className = 'ts-person';
+    const av = document.createElement('div'); av.className = 'ts-av';
+    if (r.photo) { const img = document.createElement('img'); img.src = r.photo; img.alt = r.name; img.loading = 'lazy'; av.appendChild(img); }
+    else av.textContent = r.name.replace(/^Dr\. /, '').charAt(0);
+    const who = document.createElement('div');
+    const n = document.createElement('strong'); n.className = 'ts-name'; n.textContent = r.name;
+    const ro = document.createElement('span'); ro.className = 'ts-role'; ro.textContent = r.role;
+    who.append(n, ro); person.append(av, who); el.append(stars, q, person);
+    return el;
   }
-
-  function show(i) {
-    current = (i + reviews.length) % reviews.length;
-    const r = reviews[current];
-    fillAvatar($('tsMain'), r);
-    $('tsQuote').textContent = '"' + r.quote + '"';
-    $('tsName').textContent = r.name;
-    $('tsRole').textContent = r.role;
-    orbit.querySelectorAll('.ts-sat').forEach(e => e.remove());
-    spots.slice(0, reviews.length - 1).forEach((p, k) => {
-      const idx = (current + k + 1) % reviews.length;
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className = 'ts-av ts-sat';
-      b.style.left = p[0] + '%';
-      b.style.top = p[1] + 'px';
-      b.style.animationDelay = (k * -0.7) + 's';
-      b.setAttribute('aria-label', 'Review by ' + reviews[idx].name);
-      fillAvatar(b, reviews[idx]);
-      b.onclick = () => go(idx);
-      orbit.appendChild(b);
+  const rows = document.getElementById('tsRows');
+  const half = Math.ceil(reviews.length / 2);
+  const groups = reviews.length > 3 ? [reviews.slice(0, half), reviews.slice(half)] : [reviews];
+  groups.forEach((list, i) => {
+    const row = document.createElement('div');
+    row.className = 'ts-row' + (i ? ' rev' : '');
+    // Do baar daalte hain taaki scroll bina ruke chalta rahe
+    [...list, ...list].forEach((r, k) => {
+      const c = card(r);
+      if (k >= list.length) c.setAttribute('aria-hidden', 'true');
+      row.appendChild(c);
     });
-    [...dots.children].forEach((d, k) => d.classList.toggle('on', k === current));
-  }
-
-  function play() { clearInterval(timer); timer = setInterval(() => show(current + 1), 5000); }
-  function go(i) { show(i); play(); }
-
-  reviews.forEach((_, i) => {
-    const d = document.createElement('button');
-    d.type = 'button';
-    d.setAttribute('aria-label', 'Review ' + (i + 1));
-    d.onclick = () => go(i);
-    dots.appendChild(d);
+    rows.appendChild(row);
   });
-  document.querySelector('.ts-prev').onclick = () => go(current - 1);
-  document.querySelector('.ts-next').onclick = () => go(current + 1);
-  show(0);
-  play();
 })();
 </script>
 <!-- ===== TESTIMONIALS END ===== -->
@@ -427,9 +437,9 @@
   <div class="container">
     <div class="up-panel">
       <div>
-        <div class="kicker">University Partnerships</div>
-        <h2>Academic <span>Partnerships</span><br>Built on <span>Credibility</span></h2>
-        <p>InscribeIQ, our sister website, works exclusively with affiliated universities and accredited academic bodies, ensuring that every credential earned through its platform has genuine global standing.</p>
+        <div class="kicker">Universities We Support</div>
+        <h2>Supporting <span>Scholars</span><br>Across <span>Universities</span></h2>
+        <p>Thesis Mart supports research scholars, students and faculty members from universities and institutions across India. Our team follows each university's guidelines, formatting rules and submission requirements, so your synopsis, thesis and research papers are prepared the way your institution expects.</p>
       </div>
       <ul class="up-wall" id="upWall">
         <li><img src="data:image/webp;base64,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" alt="Amity University"></li>
@@ -480,8 +490,8 @@
           <div class="kicker" style="color:var(--gold)">Let's get started</div>
           <h2>Have an academic requirement?</h2>
           <p>Tell us what you need help with. Contact Thesis Mart on WhatsApp to discuss your requirement, pricing and expected timeline.</p>
-          <a class="phone" href="tel:+918560833152">85608 33152</a>
-          <a class="btn btn-gold" href="https://wa.me/918560833152" target="_blank" rel="noopener">☏ Chat on WhatsApp</a>
+          <a class="phone" href="tel:+918569833152">85698 33152</a>
+          <a class="btn btn-gold" href="https://wa.me/918569833152" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.0 3 3.28 8.7 3.28 15.73c0 2.25.6 4.45 1.72 6.38L3.17 29l7.07-1.85a12.8 12.8 0 0 0 5.8 1.4h.01c7.03 0 12.75-5.7 12.75-12.73 0-3.4-1.33-6.6-3.74-9A12.7 12.7 0 0 0 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.2 1.1 1.12-4.08-.25-.42a10.5 10.5 0 0 1-1.62-5.6c0-5.84 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.5 10.5 0 0 1 3.1 7.5c0 5.85-4.76 10.6-10.6 10.6zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58-.95-.85-1.59-1.89-1.77-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.14 3.08 1.3 3.3c.16.2 2.25 3.43 5.44 4.81.76.33 1.35.52 1.82.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg> Chat on WhatsApp</a>
         </div>
         <form class="contact-card" id="enquiryForm">
           <h3>Send an Enquiry</h3>
@@ -489,7 +499,7 @@
           <input class="field" id="name" type="text" placeholder="Your name" required />
           <select class="field" id="service" required>
             <option value="">Select a service</option>
-            <option>Thesis & Synopsis</option><option>Scopus Indexed & IEEE Research Papers</option>
+            <option>Thesis & Synopsis</option><option>Scopus / SCI / IEEE Publication Support</option><option>Peer-Review Assistance</option><option>Indexing Support</option>
             <option>Presentations (PPT)</option><option>Assignments</option><option>Reports</option><option>Projects</option><option>Other Academic Work</option>
           </select>
           <textarea class="field" id="message" placeholder="Briefly describe your requirement..." required></textarea>
@@ -505,7 +515,7 @@
       <span>Academic support · Research · Presentations · Projects</span>
     </div>
   </footer>
-  <a class="wa-float" href="https://wa.me/918560833152" target="_blank" rel="noopener" aria-label="Chat with Thesis Mart on WhatsApp">☏</a>
+  <a class="wa-float" href="https://wa.me/918569833152" target="_blank" rel="noopener" aria-label="Chat with Thesis Mart on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.0 3 3.28 8.7 3.28 15.73c0 2.25.6 4.45 1.72 6.38L3.17 29l7.07-1.85a12.8 12.8 0 0 0 5.8 1.4h.01c7.03 0 12.75-5.7 12.75-12.73 0-3.4-1.33-6.6-3.74-9A12.7 12.7 0 0 0 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.2 1.1 1.12-4.08-.25-.42a10.5 10.5 0 0 1-1.62-5.6c0-5.84 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.5 10.5 0 0 1 3.1 7.5c0 5.85-4.76 10.6-10.6 10.6zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58-.95-.85-1.59-1.89-1.77-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.14 3.08 1.3 3.3c.16.2 2.25 3.43 5.44 4.81.76.33 1.35.52 1.82.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg></a>
 
   <script>
     const menuBtn = document.getElementById('menuBtn');
@@ -519,7 +529,7 @@
       const service = document.getElementById('service').value;
       const message = document.getElementById('message').value.trim();
       const text = `Hello Thesis Mart!%0AName: ${encodeURIComponent(name)}%0AService: ${encodeURIComponent(service)}%0ARequirement: ${encodeURIComponent(message)}`;
-      window.open(`https://wa.me/918560833152?text=${text}`, '_blank', 'noopener');
+      window.open(`https://wa.me/918569833152?text=${text}`, '_blank', 'noopener');
     });
   </script>
 </body>
