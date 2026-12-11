@@ -50,7 +50,7 @@
     .art-card{width:min(100%,440px);background:var(--paper);border:1px solid #eee5d0;border-radius:28px;padding:30px;box-shadow:var(--shadow);transform:none;position:relative}
     .art-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
     .art-top span{font-size:11px;letter-spacing:1.8px;color:var(--muted);font-weight:700;text-transform:uppercase}
-    .cap{font-size:58px;line-height:1}
+    .art-top .cap{font-size:46px;line-height:1;letter-spacing:0}
     .art-title{font-family:"Playfair Display",serif;font-size:31px;color:var(--green);margin-bottom:8px}
     .art-sub{font-size:13px;color:var(--muted);margin-bottom:22px}
     .mini-list{display:grid;gap:11px}
@@ -114,8 +114,14 @@
     footer{background:#102d20;color:#d7e0d7;padding:26px 0;font-size:12px}
     footer .container{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
     footer strong{color:var(--gold)}
-    .wa-float{position:fixed;right:22px;bottom:22px;z-index:30;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#20b968;color:white;font-size:27px;box-shadow:0 8px 25px rgba(0,0,0,.22);transition:.2s}
+    .wa-float{position:fixed;right:24px;bottom:24px;z-index:30;width:60px;height:60px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#2fdc74 0%,#1fbf5c 55%,#17a84f 100%);color:#fff;box-shadow:0 0 0 7px rgba(37,211,102,.22),0 10px 26px rgba(23,168,79,.35);transition:transform .2s;isolation:isolate}
+    .wa-float::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid rgba(255,255,255,.75);pointer-events:none}
+    .wa-float::before,.wa-float .wa-ring{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.35);z-index:-1;animation:wa-pulse 2s ease-out infinite;pointer-events:none}
+    .wa-float .wa-ring{animation-delay:1s}
+    .wa-float svg{position:relative;z-index:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.15))}
     .wa-float:hover{transform:scale(1.07)}
+    @keyframes wa-pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.75);opacity:0}}
+    @media (prefers-reduced-motion:reduce){.wa-float::before,.wa-float .wa-ring{animation:none;opacity:0}}
     @media(max-width:850px){
       .navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:var(--cream);padding:20px;flex-direction:column;gap:18px;border-bottom:1px solid var(--line)}
       .navlinks.open{display:flex}.menu-btn{display:block}.nav>.btn{display:none}
@@ -132,7 +138,7 @@
       .brand{font-size:19px}.brand-mark{width:38px;height:38px}
       h1{font-size:45px}
       .hero{padding:44px 0 55px}.hero-art{min-height:350px}
-      .art-card{padding:22px}.art-title{font-size:26px}.cap{font-size:48px}
+      .art-card{padding:22px}.art-title{font-size:26px}.art-top .cap{font-size:38px}
       .float-one{right:0}.float-two{left:-5px}
       .section{padding:62px 0}.service-grid{grid-template-columns:1fr}
       .why-list{grid-template-columns:1fr;gap:18px}
@@ -172,7 +178,7 @@
           <p class="hero-copy">Struggling with deadlines? Thesis Mart is here to support your academic journey with thesis and synopsis guidance, Scopus / SCI / IEEE publication support for Assistant Professors, presentations, assignments, reports and projects.</p>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#services">Explore Our Services →</a>
-            <a class="btn btn-gold" href="https://wa.me/918569833152" target="_blank" rel="noopener">WhatsApp Us</a>
+            <a class="btn btn-gold" href="https://wa.me/917827317691" target="_blank" rel="noopener">WhatsApp Us</a>
           </div>
           <div class="hero-note"><strong>✓</strong> Affordable prices <span>·</span> On-time delivery <span>·</span> Confidential service</div>
         </div>
@@ -242,7 +248,7 @@
       <article class="fac-card"><div class="service-icon">🧐</div><h3>Peer-Review Assistance</h3><p>Help with handling reviewer feedback so your paper moves smoothly towards acceptance.</p><ul><li>Point-by-point reviewer responses</li><li>Major & minor revisions</li><li>Language and technical refinement</li><li>Resubmission support</li></ul></article>
       <article class="fac-card"><div class="service-icon">🗂️</div><h3>Indexing Support</h3><p>Guidance on choosing genuine, verified indexed journals and avoiding predatory publishers.</p><ul><li>Scopus / SCI / WoS index verification</li><li>UGC CARE list checking</li><li>Quartile & impact factor guidance</li><li>Plagiarism checks before submission</li></ul></article>
     </div>
-    <div class="fac-cta"><a class="btn btn-primary" href="https://wa.me/918569833152?text=Hello%20Thesis%20Mart!%20I%20am%20an%20Assistant%20Professor%20and%20need%20publication%20support." target="_blank" rel="noopener">Discuss Your Publication on WhatsApp ↗</a></div>
+    <div class="fac-cta"><a class="btn btn-primary" href="https://wa.me/917827317691?text=Hello%20Thesis%20Mart!%20I%20am%20an%20Assistant%20Professor%20and%20need%20publication%20support." target="_blank" rel="noopener">Discuss Your Publication on WhatsApp ↗</a></div>
   </div>
 </section>
 <!-- ===== FOR ASSISTANT PROFESSORS END ===== -->
@@ -490,8 +496,8 @@
           <div class="kicker" style="color:var(--gold)">Let's get started</div>
           <h2>Have an academic requirement?</h2>
           <p>Tell us what you need help with. Contact Thesis Mart on WhatsApp to discuss your requirement, pricing and expected timeline.</p>
-          <a class="phone" href="tel:+918569833152">85698 33152</a>
-          <a class="btn btn-gold" href="https://wa.me/918569833152" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.0 3 3.28 8.7 3.28 15.73c0 2.25.6 4.45 1.72 6.38L3.17 29l7.07-1.85a12.8 12.8 0 0 0 5.8 1.4h.01c7.03 0 12.75-5.7 12.75-12.73 0-3.4-1.33-6.6-3.74-9A12.7 12.7 0 0 0 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.2 1.1 1.12-4.08-.25-.42a10.5 10.5 0 0 1-1.62-5.6c0-5.84 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.5 10.5 0 0 1 3.1 7.5c0 5.85-4.76 10.6-10.6 10.6zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58-.95-.85-1.59-1.89-1.77-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.14 3.08 1.3 3.3c.16.2 2.25 3.43 5.44 4.81.76.33 1.35.52 1.82.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg> Chat on WhatsApp</a>
+          <a class="phone" href="tel:+918569833152" aria-label="Call 85698 33152">📞 85698 33152</a>
+          <a class="btn btn-gold" href="https://wa.me/917827317691" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.0 3 3.28 8.7 3.28 15.73c0 2.25.6 4.45 1.72 6.38L3.17 29l7.07-1.85a12.8 12.8 0 0 0 5.8 1.4h.01c7.03 0 12.75-5.7 12.75-12.73 0-3.4-1.33-6.6-3.74-9A12.7 12.7 0 0 0 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.2 1.1 1.12-4.08-.25-.42a10.5 10.5 0 0 1-1.62-5.6c0-5.84 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.5 10.5 0 0 1 3.1 7.5c0 5.85-4.76 10.6-10.6 10.6zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58-.95-.85-1.59-1.89-1.77-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.14 3.08 1.3 3.3c.16.2 2.25 3.43 5.44 4.81.76.33 1.35.52 1.82.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg> Chat on WhatsApp</a>
         </div>
         <form class="contact-card" id="enquiryForm">
           <h3>Send an Enquiry</h3>
@@ -515,7 +521,7 @@
       <span>Academic support · Research · Presentations · Projects</span>
     </div>
   </footer>
-  <a class="wa-float" href="https://wa.me/918569833152" target="_blank" rel="noopener" aria-label="Chat with Thesis Mart on WhatsApp"><svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.0 3 3.28 8.7 3.28 15.73c0 2.25.6 4.45 1.72 6.38L3.17 29l7.07-1.85a12.8 12.8 0 0 0 5.8 1.4h.01c7.03 0 12.75-5.7 12.75-12.73 0-3.4-1.33-6.6-3.74-9A12.7 12.7 0 0 0 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.2 1.1 1.12-4.08-.25-.42a10.5 10.5 0 0 1-1.62-5.6c0-5.84 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.5 10.5 0 0 1 3.1 7.5c0 5.85-4.76 10.6-10.6 10.6zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58-.95-.85-1.59-1.89-1.77-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.14 3.08 1.3 3.3c.16.2 2.25 3.43 5.44 4.81.76.33 1.35.52 1.82.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg></a>
+  <a class="wa-float" href="https://wa.me/917827317691" target="_blank" rel="noopener" aria-label="Chat with Thesis Mart on WhatsApp"><span class="wa-ring" aria-hidden="true"></span><svg viewBox="0 0 32 32" width="30" height="30" fill="currentColor" aria-hidden="true"><path d="M16.04 3C9.0 3 3.28 8.7 3.28 15.73c0 2.25.6 4.45 1.72 6.38L3.17 29l7.07-1.85a12.8 12.8 0 0 0 5.8 1.4h.01c7.03 0 12.75-5.7 12.75-12.73 0-3.4-1.33-6.6-3.74-9A12.7 12.7 0 0 0 16.04 3zm0 23.3h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-4.2 1.1 1.12-4.08-.25-.42a10.5 10.5 0 0 1-1.62-5.6c0-5.84 4.76-10.6 10.62-10.6 2.84 0 5.5 1.1 7.5 3.11a10.5 10.5 0 0 1 3.1 7.5c0 5.85-4.76 10.6-10.6 10.6zm5.82-7.94c-.32-.16-1.89-.93-2.18-1.04-.3-.1-.5-.16-.72.16-.21.32-.82 1.04-1.01 1.25-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.56-1.58-.95-.85-1.59-1.89-1.77-2.21-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66s1.14 3.08 1.3 3.3c.16.2 2.25 3.43 5.44 4.81.76.33 1.35.52 1.82.67.76.24 1.46.21 2 .13.61-.09 1.89-.77 2.16-1.52.27-.75.27-1.38.19-1.52-.08-.13-.29-.21-.61-.37z"/></svg></a>
 
   <script>
     const menuBtn = document.getElementById('menuBtn');
@@ -529,7 +535,7 @@
       const service = document.getElementById('service').value;
       const message = document.getElementById('message').value.trim();
       const text = `Hello Thesis Mart!%0AName: ${encodeURIComponent(name)}%0AService: ${encodeURIComponent(service)}%0ARequirement: ${encodeURIComponent(message)}`;
-      window.open(`https://wa.me/918569833152?text=${text}`, '_blank', 'noopener');
+      window.open(`https://wa.me/917827317691?text=${text}`, '_blank', 'noopener');
     });
   </script>
 </body>
